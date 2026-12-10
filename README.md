@@ -2,6 +2,12 @@
 
 **AI-Powered Precision Agriculture Platform** combining computer vision, deep learning neural networks, multispectral canopy vegetation indices, IoT soil sensor analytics, satellite & weather intelligence, and Explainable AI (XAI) in one unified ecosystem.
 
+### Live Production URLs
+
+- **Live App (Landing Portal):** [https://cropintel-ai-flame.vercel.app](https://cropintel-ai-flame.vercel.app)
+- **Main Dashboard:** [https://cropintel-frontend.vercel.app](https://cropintel-frontend.vercel.app)
+- **FastAPI ML Backend:** [https://cropintel-backend-liard.vercel.app](https://cropintel-backend-liard.vercel.app) ([API Health](https://cropintel-backend-liard.vercel.app/api/health) · [Swagger Docs](https://cropintel-backend-liard.vercel.app/docs))
+
 ---
 
 ## Screenshots & UI Showcase
@@ -210,15 +216,12 @@ This uses `concurrently` to start all three services:
 
 ## Production Deployment
 
-Because the backend loads PyTorch, TensorFlow, YOLOv11, and ~330 MB of Git LFS model weights, the best **100% free** smooth-running setup uses **Hugging Face Spaces** (16 GB RAM free) for the backend and **Vercel** (free Hobby tier) for both Next.js frontends:
+All three services are deployed on **Vercel**:
 
-1. **Backend (`cropintel-backend/`) → Hugging Face Spaces (Free, 16 GB RAM, no card required):**
-   - Create a Docker Space (`sdk: docker`, `cpu-basic` = 16 GB RAM / 2 vCPU) using [`cropintel-backend/README.md`](cropintel-backend/README.md) and [`cropintel-backend/Dockerfile`](cropintel-backend/Dockerfile) on port `7860`.
-   - Or deploy to **Render** via [`render.yaml`](render.yaml) on a paid ≥ 2–4 GB RAM plan (`standard` or `pro`).
-   - Optional environment variables: `CDSE_USERNAME`, `CDSE_PASSWORD`, `BLYNK_TOKEN`.
-2. **Main Dashboard (`cropintel-frontend/`) → Vercel (Free):**
-   - Root Directory: `cropintel-frontend`
-   - Environment Variables: `NEXT_PUBLIC_BACKEND_URL=<your-backend-url>` and `BACKEND_URL=<your-backend-url>`
-3. **Landing Website (`landing-website/`) → Vercel (Free):**
-   - Root Directory: `landing-website`
-   - Environment Variable: `NEXT_PUBLIC_APP_URL=<your-deployed-cropintel-frontend-url>`
+| Service | Root Directory | Live URL | Key Configuration |
+| :--- | :--- | :--- | :--- |
+| **Landing Website** | `landing-website` | [cropintel-ai-flame.vercel.app](https://cropintel-ai-flame.vercel.app) | `NEXT_PUBLIC_APP_URL=https://cropintel-frontend.vercel.app` |
+| **Main Dashboard** | `cropintel-frontend` | [cropintel-frontend.vercel.app](https://cropintel-frontend.vercel.app) | `NEXT_PUBLIC_BACKEND_URL` & `BACKEND_URL` → `https://cropintel-backend-liard.vercel.app` |
+| **FastAPI Backend** | `cropintel-backend` | [cropintel-backend-liard.vercel.app](https://cropintel-backend-liard.vercel.app) | `VERCEL_SUPPORT_LARGE_FUNCTIONS=1`, [`pyproject.toml`](cropintel-backend/pyproject.toml), [`build.py`](cropintel-backend/build.py), [`vercel.json`](cropintel-backend/vercel.json) |
+
+*(Optional: [`cropintel-backend/Dockerfile`](cropintel-backend/Dockerfile) and [`render.yaml`](render.yaml) are also included if you ever prefer deploying the backend to a dedicated ≥ 4 GB RAM container host. Optional backend env vars: `CDSE_USERNAME`, `CDSE_PASSWORD`, `BLYNK_TOKEN`.)*
