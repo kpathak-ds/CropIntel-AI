@@ -1,0 +1,302 @@
+@import "tailwindcss";
+
+@theme {
+  --color-emerald-500: #10b981;
+  --color-green-400: #34d399;
+  --font-sans: var(--font-plus-jakarta-sans), system-ui, sans-serif;
+}
+
+:root {
+  --background: #F8FAF5;
+  --foreground: #1e2d21;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans);
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  height: 100%;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.4s ease-out forwards;
+}
+
+/* Glassmorphism card premium reflection */
+.backdrop-blur-xl {
+  backdrop-filter: blur(24px);
+}
+
+/* 3D Flip Card Styles */
+.perspective-1000 {
+  perspective: 1000px;
+}
+
+.preserve-3d {
+  transform-style: preserve-3d;
+}
+
+.backface-hidden {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.rotate-y-180 {
+  transform: rotateY(180deg);
+}
+
+.flip-card-inner {
+  transform-style: preserve-3d;
+  transition: transform 0.75s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.3s ease, translate 0.3s ease;
+  will-change: transform;
+}
+
+/* Desktop hover flip */
+@media (hover: hover) {
+  .perspective-1000:hover .flip-card-inner {
+    transform: rotateY(180deg) translateY(-6px);
+  }
+}
+
+/* Mobile active class flip */
+.perspective-1000.is-flipped .flip-card-inner {
+  transform: rotateY(180deg) translateY(-6px);
+}
+
+/* Leaf animations */
+@keyframes float-leaf {
+  0% {
+    transform: translateY(0px) rotateY(-5deg) rotateX(4deg) scale(1);
+  }
+  50% {
+    transform: translateY(-5px) rotateY(6deg) rotateX(-4deg) scale(1.03);
+  }
+  100% {
+    transform: translateY(0px) rotateY(-5deg) rotateX(4deg) scale(1);
+  }
+}
+
+@keyframes float-p1 {
+  0% {
+    transform: translate(0, 0) scale(0.6);
+    opacity: 0;
+  }
+  50% {
+    transform: translate(-3px, -8px) scale(1);
+    opacity: 0.7;
+  }
+  100% {
+    transform: translate(-6px, -16px) scale(0.5);
+    opacity: 0;
+  }
+}
+
+@keyframes float-p2 {
+  0% {
+    transform: translate(0, 0) scale(0.5);
+    opacity: 0;
+  }
+  50% {
+    transform: translate(4px, -6px) scale(1.1);
+    opacity: 0.6;
+  }
+  100% {
+    transform: translate(8px, -12px) scale(0.4);
+    opacity: 0;
+  }
+}
+
+@keyframes float-p3 {
+  0% {
+    transform: translate(0, 0) scale(0.7);
+    opacity: 0;
+  }
+  50% {
+    transform: translate(2px, -10px) scale(1);
+    opacity: 0.8;
+  }
+  100% {
+    transform: translate(4px, -20px) scale(0.6);
+    opacity: 0;
+  }
+}
+
+/* Hero background animations */
+@keyframes mesh-drift {
+  0% {
+    background-position: 0% 0%;
+  }
+  50% {
+    background-position: 100% 100%;
+  }
+  100% {
+    background-position: 0% 0%;
+  }
+}
+
+@keyframes particle-float-1 {
+  0%, 100% { transform: translate(0, 0); }
+  50% { transform: translate(15px, -15px); }
+}
+@keyframes particle-float-2 {
+  0%, 100% { transform: translate(0, 0); }
+  50% { transform: translate(-20px, 10px); }
+}
+@keyframes particle-float-3 {
+  0%, 100% { transform: translate(0, 0); }
+  50% { transform: translate(10px, -25px); }
+}
+@keyframes particle-float-4 {
+  0%, 100% { transform: translate(0, 0); }
+  50% { transform: translate(-15px, -10px); }
+}
+@keyframes particle-float-5 {
+  0%, 100% { transform: translate(0, 0); }
+  50% { transform: translate(25px, 15px); }
+}
+@keyframes particle-float-6 {
+  0%, 100% { transform: translate(0, 0); }
+  50% { transform: translate(-10px, 20px); }
+}
+@keyframes particle-float-7 {
+  0%, 100% { transform: translate(0, 0); }
+  50% { transform: translate(15px, -10px); }
+}
+@keyframes particle-float-8 {
+  0%, 100% { transform: translate(0, 0); }
+  50% { transform: translate(-12px, -18px); }
+}
+
+@keyframes scan-vertical {
+  0% {
+    top: 0%;
+  }
+  50% {
+    top: 100%;
+  }
+  100% {
+    top: 0%;
+  }
+}
+
+/* Hide scrollbar for Chrome, Safari and Opera */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* Hide scrollbar for IE, Edge and Firefox */
+.no-scrollbar {
+  -ms-overflow-style: none;  /* IE and Edge */
+  scrollbar-width: none;  /* Firefox */
+}
+
+/* -------------------------------------------------------------
+   CROPINTEL PREMIUM ANIMATIONS & TRANSITIONS
+   ------------------------------------------------------------- */
+
+/* Progressively draw lines from left to right */
+@keyframes drawPath {
+  from {
+    stroke-dashoffset: 1000;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.animate-draw-path {
+  stroke-dasharray: 1000;
+  stroke-dashoffset: 1000;
+  animation: drawPath 1.6s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+/* Smooth fade-in overlay for line chart fill areas */
+@keyframes fadeInChartGlow {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.animate-chart-glow {
+  animation: fadeInChartGlow 1.2s ease-out forwards;
+}
+
+/* Grow bar charts smoothly from baseline */
+@keyframes growBar {
+  from {
+    transform: scaleY(0);
+  }
+  to {
+    transform: scaleY(1);
+  }
+}
+
+.animate-grow-bar {
+  transform-origin: bottom;
+  animation: growBar 0.8s cubic-bezier(0.25, 1, 0.5, 1) forwards;
+}
+
+/* Subtle leaf/plant background motion */
+@keyframes leaf-sway {
+  0%, 100% {
+    transform: rotate(0deg) translateY(0);
+  }
+  50% {
+    transform: rotate(1.5deg) translateY(-2px);
+  }
+}
+
+.animate-leaf-sway {
+  animation: leaf-sway 6s ease-in-out infinite;
+  transform-origin: bottom center;
+}
+
+/* Smooth fade-in transitions for main tab switches */
+@keyframes tabFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-tab-fade-in {
+  animation: tabFadeIn 0.35s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+/* Respect user prefers-reduced-motion settings */
+@media (prefers-reduced-motion: reduce) {
+  .animate-draw-path,
+  .animate-chart-glow,
+  .animate-grow-bar,
+  .animate-leaf-sway,
+  .animate-tab-fade-in,
+  .animate-fade-in,
+  .flip-card-inner {
+    animation: none !important;
+    transition: none !important;
+    transform: none !important;
+  }
+}
+
+

@@ -1,0 +1,9 @@
+{
+  "validation_r2": 0.8224,
+  "mae": 2.759,
+  "rmse": 3.3071,
+  "model_selected": "RandomForestRegressor",
+  "dataset_size": 100000,
+  "validation_method": "5-fold Cross-Validation + 20% Test Split",
+  "data_leakage_prevented": true
+}

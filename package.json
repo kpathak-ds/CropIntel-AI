@@ -1,0 +1,14 @@
+{
+  "name": "cropintel-ai-root",
+  "version": "1.0.0",
+  "description": "Root workspace to start all services",
+  "scripts": {
+    "start": "npx concurrently \"npm run start:frontend\" \"npm run start:landing\" \"npm run start:backend\"",
+    "start:frontend": "cd cropintel-frontend && npm run dev",
+    "start:landing": "cd landing-website && npm run dev",
+    "start:backend": "cd cropintel-backend && uvicorn main:app --reload --port 8000"
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.2"
+  }
+}

@@ -1,0 +1,17 @@
+fastapi
+uvicorn[standard]
+pydantic
+python-multipart
+Pillow
+opencv-python
+numpy
+pandas
+requests
+tensorflow
+torch
+torchvision
+ultralytics
+scikit-learn
+joblib
+matplotlib
+whats
