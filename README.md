@@ -210,15 +210,16 @@ This uses `concurrently` to start all three services:
 
 ## Production Deployment
 
-Because the backend loads PyTorch, TensorFlow, YOLOv11, and ~330 MB of Git LFS model weights, the easiest smooth-running production setup is:
+Because the backend loads PyTorch, TensorFlow, YOLOv11, and ~330 MB of Git LFS model weights, the recommended production setup uses **Render** for the ML backend (`render.yaml`) and **Vercel** (or Render) for the two Next.js frontends:
 
-1. **Backend (`cropintel-backend/`) → Hugging Face Spaces (Docker Space, 16 GB RAM free) or Railway/Render (4 GB RAM plan):**
-   - Uses [`cropintel-backend/Dockerfile`](cropintel-backend/Dockerfile) and [`cropintel-backend/requirements.txt`](cropintel-backend/requirements.txt).
-   - Set optional env vars: `CDSE_USERNAME`, `CDSE_PASSWORD`, and `BLYNK_TOKEN`.
-   - Expose the backend URL (for example `https://your-space.hf.space`).
-2. **Main Dashboard (`cropintel-frontend/`) → Vercel:**
+1. **Backend (`cropintel-backend/`) → Render (Blueprint via [`render.yaml`](render.yaml)):**
+   - In Render Dashboard: **New → Blueprint** → connect `kpathak-ds/CropIntel-AI` → Render reads [`render.yaml`](render.yaml) and builds [`cropintel-backend/Dockerfile`](cropintel-backend/Dockerfile).
+   - [`cropintel-backend/Dockerfile`](cropintel-backend/Dockerfile) automatically fetches the Git LFS model binaries if Render's git clone leaves pointer files, and uses `/api/health` as the health check.
+   - Use **Pro (4 GB RAM)** (configured in `render.yaml`) so PyTorch, TensorFlow, YOLOv11, and `plant_model.pkl` run smoothly without out-of-memory errors (Standard 2 GB is the bare minimum; the 512 MB Free tier is not sufficient).
+   - Optional environment variables: `CDSE_USERNAME`, `CDSE_PASSWORD`, `BLYNK_TOKEN`.
+2. **Main Dashboard (`cropintel-frontend/`) → Vercel (or Render Node Web Service):**
    - Root Directory: `cropintel-frontend`
-   - Environment Variables: `NEXT_PUBLIC_BACKEND_URL=<your-backend-url>` and `BACKEND_URL=<your-backend-url>`
-3. **Landing Website (`landing-website/`) → Vercel:**
+   - Environment Variables: `NEXT_PUBLIC_BACKEND_URL=<your-render-backend-url>` and `BACKEND_URL=<your-render-backend-url>`
+3. **Landing Website (`landing-website/`) → Vercel (or Render Node Web Service):**
    - Root Directory: `landing-website`
    - Environment Variable: `NEXT_PUBLIC_APP_URL=<your-deployed-cropintel-frontend-url>`

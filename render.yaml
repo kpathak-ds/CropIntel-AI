@@ -1,0 +1,15 @@
+services:
+  - type: web
+    name: cropintel-backend
+    runtime: docker
+    plan: pro
+    dockerfilePath: ./cropintel-backend/Dockerfile
+    dockerContext: ./cropintel-backend
+    healthCheckPath: /api/health
+    envVars:
+      - key: CDSE_USERNAME
+        sync: false
+      - key: CDSE_PASSWORD
+        sync: false
+      - key: BLYNK_TOKEN
+        sync: false
