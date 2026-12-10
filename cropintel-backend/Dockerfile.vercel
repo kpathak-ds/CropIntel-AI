@@ -1,0 +1,46 @@
+FROM python:3.11-slim
+
+ENV PYTHONDONTWRITEBYTECODE=1 \
+    PYTHONUNBUFFERED=1 \
+    PIP_NO_CACHE_DIR=1 \
+    MPLCONFIGDIR=/tmp/matplotlib \
+    YOLO_CONFIG_DIR=/tmp/Ultralytics \
+    TORCH_HOME=/tmp/torch \
+    PORT=80
+
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    curl \
+    libgl1 \
+    libglib2.0-0 \
+    && rm -rf /var/lib/apt/lists/*
+
+WORKDIR /app
+
+# Install CPU-only PyTorch first to keep container image small & fast
+COPY requirements.txt .
+RUN pip install --upgrade pip && \
+    pip install torch torchvision --index-url https://download.pytorch.org/whl/cpu && \
+    pip install -r requirements.txt
+
+COPY . .
+
+# Fetch real Git LFS model binaries if build context only contains pointer files
+RUN set -e; \
+    BASE_LFS_URL="https://media.githubusercontent.com/media/kpathak-ds/CropIntel-AI/main/cropintel-backend"; \
+    for f in \
+      crop_classifier.pth \
+      disease_classifier.pth \
+      final_model.h5 \
+      yolo11n.pt \
+      training.py/plant_encoder.pkl \
+      training.py/plant_model.pkl \
+      training.py/plant_moisture_model.pkl; do \
+      if head -n 1 "$f" 2>/dev/null | grep -q "git-lfs.github.com/spec/v1"; then \
+        echo "Fetching Git LFS binary for $f..."; \
+        curl -fSL "$BASE_LFS_URL/$f" -o "$f"; \
+      fi; \
+    done
+
+EXPOSE 80
+
+CMD ["sh", "-c", "uvicorn main:app --host 0.0.0.0 --port ${PORT:-80}"]

@@ -28,8 +28,18 @@ import satellite
 logging.basicConfig(level=logging.INFO)
 logger = logging.getLogger("cropintel-backend")
 
-# Prediction history file and lock
-HISTORY_PATH = os.path.join(LEAF_AI_DIR, "history.json")
+# Prediction history file and lock (fallback to /tmp if app dir is read-only)
+_DEFAULT_HISTORY_PATH = os.path.join(LEAF_AI_DIR, "history.json")
+if os.access(LEAF_AI_DIR, os.W_OK):
+    HISTORY_PATH = _DEFAULT_HISTORY_PATH
+else:
+    HISTORY_PATH = "/tmp/history.json"
+    if not os.path.exists(HISTORY_PATH) and os.path.exists(_DEFAULT_HISTORY_PATH):
+        try:
+            import shutil
+            shutil.copy2(_DEFAULT_HISTORY_PATH, HISTORY_PATH)
+        except Exception:
+            pass
 _history_lock = threading.Lock()
 
 # Preload sensor model and encoder for reuse
