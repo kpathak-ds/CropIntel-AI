@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useEffect, useRef, useState } from "react";
+import { API_BASE_URL } from "@/lib/config";
 import {
   Satellite,
   Compass,
@@ -229,8 +230,6 @@ export default function SatelliteMonitoring() {
     setSimulatingConnection(true);
     setAnalysisError(null);
     
-    const API_BASE_URL = "http://localhost:8000";
-    
     try {
       // 1. Fetch current weather with 5m server-side caching
       const weatherRes = await fetch(`${API_BASE_URL}/api/satellite/weather?lat=${lat}&lng=${lng}`);
@@ -275,8 +274,6 @@ export default function SatelliteMonitoring() {
   // Trigger PDF Report export download
   const exportSatelliteReportPDF = async () => {
     if (!selectedFarm) return;
-    
-    const API_BASE_URL = "http://localhost:8000";
     
     try {
       const weatherPayload = weatherData || {

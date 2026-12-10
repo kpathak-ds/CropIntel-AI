@@ -14,4 +14,3 @@ ultralytics
 scikit-learn
 joblib
 matplotlib
-whats

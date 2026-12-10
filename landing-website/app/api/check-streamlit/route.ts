@@ -1,8 +1,11 @@
 import { NextResponse } from 'next/server';
 
 export async function GET() {
+  const targetUrl = (
+    process.env.NEXT_PUBLIC_APP_URL || "http://localhost:3000"
+  ).replace(/\/+$/, "");
   try {
-    const res = await fetch('http://localhost:3001/', {
+    const res = await fetch(`${targetUrl}/`, {
       method: 'GET',
       cache: 'no-store'
     });

@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { gsap } from "gsap";
+import { API_BASE_URL } from "@/lib/config";
 import {
   LayoutDashboard,
   Leaf,
@@ -333,8 +334,6 @@ export default function Home() {
   const videoRef = useRef<HTMLVideoElement | null>(null);
   const uploadSectionRef = useRef<HTMLDivElement | null>(null);
   const featuresSectionRef = useRef<HTMLDivElement | null>(null);
-
-  const API_BASE_URL = "http://127.0.0.1:8000";
 
   // 1. Initial State Restoration on Client Mount
   useEffect(() => {

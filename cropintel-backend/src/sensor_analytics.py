@@ -9,7 +9,7 @@ import os
 import requests
 
 # ---------------- BLYNK TOKEN ----------------
-BLYNK_TOKEN = "v67lqpGxQf8zfnvepJKkzpBHvbXrWYnN"
+BLYNK_TOKEN = os.getenv("BLYNK_TOKEN", "v67lqpGxQf8zfnvepJKkzpBHvbXrWYnN")
 
 # ---------------- FETCH DATA ----------------
 def get_blynk_data(pin):

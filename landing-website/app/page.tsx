@@ -43,12 +43,16 @@ export default function LandingWebsite() {
     }, 1500);
   };
 
+  const appUrl = (
+    process.env.NEXT_PUBLIC_APP_URL || "http://localhost:3000"
+  ).replace(/\/+$/, "");
+
   if (showApp) {
     return (
       <div className="w-screen h-screen overflow-hidden bg-[#F8FAF5] relative">
         {/* The hidden Streamlit Application embedded natively */}
         <iframe 
-          src="http://localhost:3000/?embed=true" 
+          src={`${appUrl}/?embed=true`} 
           className="w-full h-full border-none absolute top-0 left-0 z-0"
           title="CropIntel AI Platform"
           allow="camera; microphone; fullscreen"

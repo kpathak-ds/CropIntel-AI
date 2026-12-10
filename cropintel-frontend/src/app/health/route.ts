@@ -1,7 +1,11 @@
 import { NextResponse } from "next/server";
 
 export async function GET() {
-  const backendUrl = process.env.BACKEND_URL || "http://localhost:8000";
+  const backendUrl = (
+    process.env.BACKEND_URL ||
+    process.env.NEXT_PUBLIC_BACKEND_URL ||
+    "http://localhost:8000"
+  ).replace(/\/+$/, "");
   
   try {
     const response = await fetch(`${backendUrl}/api/health`, {
@@ -10,7 +14,7 @@ export async function GET() {
         "Cache-Control": "no-cache",
       },
       next: { revalidate: 0 },
-      signal: AbortSignal.timeout(800),
+      signal: AbortSignal.timeout(3000),
     });
 
     if (response.ok) {

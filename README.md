@@ -138,10 +138,8 @@ Create and activate a virtual environment, then install the backend packages:
 ```bash
 python3 -m venv .venv
 source .venv/bin/activate        # On Windows: .venv\Scripts\activate
-pip install fastapi "uvicorn[standard]" pydantic python-multipart Pillow opencv-python numpy pandas requests tensorflow torch torchvision ultralytics scikit-learn joblib matplotlib
+pip install -r cropintel-backend/requirements.txt
 ```
-
-*(Note: You can also install from `requirements.txt`, removing any invalid trailing line if present.)*
 
 ### 3. Install Node.js Dependencies (Root, Frontend, and Landing Website)
 
@@ -207,3 +205,20 @@ This uses `concurrently` to start all three services:
 - **Landing Website (Full Entry Flow):** [http://localhost:3001](http://localhost:3001)
 - **Main CropIntel AI Dashboard:** [http://localhost:3000](http://localhost:3000)
 - **FastAPI Swagger API Docs:** [http://localhost:8000/docs](http://localhost:8000/docs)
+
+---
+
+## Production Deployment
+
+Because the backend loads PyTorch, TensorFlow, YOLOv11, and ~330 MB of Git LFS model weights, the easiest smooth-running production setup is:
+
+1. **Backend (`cropintel-backend/`) → Hugging Face Spaces (Docker Space, 16 GB RAM free) or Railway/Render (4 GB RAM plan):**
+   - Uses [`cropintel-backend/Dockerfile`](cropintel-backend/Dockerfile) and [`cropintel-backend/requirements.txt`](cropintel-backend/requirements.txt).
+   - Set optional env vars: `CDSE_USERNAME`, `CDSE_PASSWORD`, and `BLYNK_TOKEN`.
+   - Expose the backend URL (for example `https://your-space.hf.space`).
+2. **Main Dashboard (`cropintel-frontend/`) → Vercel:**
+   - Root Directory: `cropintel-frontend`
+   - Environment Variables: `NEXT_PUBLIC_BACKEND_URL=<your-backend-url>` and `BACKEND_URL=<your-backend-url>`
+3. **Landing Website (`landing-website/`) → Vercel:**
+   - Root Directory: `landing-website`
+   - Environment Variable: `NEXT_PUBLIC_APP_URL=<your-deployed-cropintel-frontend-url>`
