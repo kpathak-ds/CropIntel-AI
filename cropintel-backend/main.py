@@ -1,6 +1,11 @@
 # main.py - FastAPI Backend for CropIntel AI
 import sys
 import os
+
+os.environ.setdefault("MPLCONFIGDIR", "/tmp/matplotlib")
+os.environ.setdefault("YOLO_CONFIG_DIR", "/tmp/Ultralytics")
+os.environ.setdefault("TORCH_HOME", "/tmp/torch")
+
 import io
 import time
 import base64

@@ -1,15 +1,20 @@
+--extra-index-url https://download.pytorch.org/whl/cpu
 fastapi
 uvicorn[standard]
 pydantic
 python-multipart
 Pillow
-opencv-python
+opencv-python-headless; sys_platform == 'linux'
+opencv-python; sys_platform != 'linux'
 numpy
 pandas
 requests
-tensorflow
-torch
-torchvision
+tensorflow-cpu; sys_platform == 'linux'
+tensorflow; sys_platform != 'linux'
+torch==2.8.0+cpu; sys_platform == 'linux'
+torch; sys_platform != 'linux'
+torchvision==0.23.0+cpu; sys_platform == 'linux'
+torchvision; sys_platform != 'linux'
 ultralytics
 scikit-learn
 joblib
